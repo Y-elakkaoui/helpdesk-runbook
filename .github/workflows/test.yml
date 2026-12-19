@@ -1,0 +1,12 @@
+name: Skripte testen
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skript-Test (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\tests\Test-Scripts.ps1
